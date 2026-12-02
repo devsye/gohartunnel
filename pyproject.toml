@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gohartunnel"
+dynamic = ["version"]
+description = "Small, fast, dependency-free multiplexing TCP tunnel with TLS, HMAC auth and SOCKS5."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "devsye" }]
+keywords = ["tunnel", "proxy", "socks5", "multiplexing", "asyncio", "tls"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://github.com/devsye/gohartunnel"
+Issues = "https://github.com/devsye/gohartunnel/issues"
+
+[project.scripts]
+gohartunnel = "gohartunnel.cli:main"
+
+[tool.setuptools]
+packages = ["gohartunnel"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gohartunnel.__version__" }
